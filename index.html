@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nepali Bus Game</title>
+  <style>
+    body { text-align: center; background: #87CEEB; }
+    canvas { background: #555; }
+  </style>
+</head>
+<body>
+
+<h2>🚌 Nepali Bus Game</h2>
+<canvas id="game" width="400" height="500"></canvas>
+
+<script>
+let canvas = document.getElementById("game");
+let ctx = canvas.getContext("2d");
+
+let bus = { x: 180, y: 400, speed: 0 };
+
+document.addEventListener("keydown", function(e){
+    if(e.key == "ArrowUp") bus.speed += 1;      // accelerator
+    if(e.key == "ArrowDown") bus.speed -= 1;    // brake
+    if(e.key == "ArrowLeft") bus.x -= 10;
+    if(e.key == "ArrowRight") bus.x += 10;
+});
+
+function drawBus(){
+    ctx.fillStyle = "yellow";
+    ctx.fillRect(bus.x, bus.y, 40, 80);
+}
+
+function gameLoop(){
+    ctx.clearRect(0,0,400,500);
+    bus.y -= bus.speed;
+    drawBus();
+    requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+</script>
+
+</body>
+</html>
